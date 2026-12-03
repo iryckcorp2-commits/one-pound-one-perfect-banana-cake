@@ -1,0 +1,14 @@
+name: check
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Run entry and validate the 1-1000 character gate
+        run: |
+          MAKEFUN_OUTPUT_DIR="$PWD/output" python3 main.py
+          python3 -c "d=open('output/entry.txt',encoding='utf-8').read(); assert 1 <= len(d) <= 1000, len(d); print('entry.txt OK:', len(d), 'characters')"
